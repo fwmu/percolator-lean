@@ -42,9 +42,9 @@ theorem contracts_le_units (l : Rec.Leg) (m : Rec.Market) : contracts l m ≤ l.
   split
   · exact Nat.le_refl _
   · rename_i cut
-    have cut : (sideContracts l m).toNat ≤ (sideUnits l m).toNat := by
-      have := fun h => cut (UInt64.le_iff_toNat_le.mpr h)
-      omega
+    have cut : ¬ (sideUnits l m).toNat ≤ (sideContracts l m).toNat :=
+      fun h => cut (UInt64.le_iff_toNat_le.mpr h)
+    have cut : (sideContracts l m).toNat ≤ (sideUnits l m).toNat := by omega
     exact Nat.div_le_of_le_mul (by
       rw [Nat.mul_comm (sideUnits l m).toNat]
       exact Nat.mul_le_mul_left _ cut)
